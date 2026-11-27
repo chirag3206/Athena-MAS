@@ -18,5 +18,5 @@ testpaths = ["tests"]
 # server must be marked @pytest.mark.e2e and is skipped by this filter.
 addopts = "-m 'not e2e'"
 markers = [
-    "e2e: needs a live LLM and/or a running A2A server (not run by default)",
+    "e2e: needs live services, credentials, or the downloaded RAG corpus (not run by default)",
 ]

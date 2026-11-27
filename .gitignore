@@ -68,3 +68,6 @@ node_modules/
 .DS_Store
 Thumbs.db
 /PRESENTATION-NOTES.txt
+
+# Public, cited model pricing is required by telemetry.
+!data/pricing.json

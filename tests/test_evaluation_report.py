@@ -442,7 +442,7 @@ def test_the_committed_report_matches_the_state_of_the_results_tree():
     text = committed.read_text(encoding="utf-8")
     has_batches = bool(report.find_results_dirs(REPO_ROOT / "evaluation" / "results"))
 
-    assert "Athena evaluation report" in text
+    assert text.startswith("# Athena evaluation")
     assert ("no runs have been recorded yet" in text) is not has_batches
     if not has_batches:
         assert "## By pattern" not in text

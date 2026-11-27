@@ -9,6 +9,7 @@ fixture gives each test a unique directory with inherited permissions instead.
 
 from __future__ import annotations
 
+import os
 import uuid
 from pathlib import Path
 
@@ -34,6 +35,12 @@ def _isolated_databases(tmp_path, monkeypatch):
     """
     from athena.config import ratelimit
 
+    # Model constructors need configuration even when inference is stubbed.
+    # CI can leave credentials empty; these placeholders make no model calls.
+    if not os.getenv("LLM_API_KEY"):
+        monkeypatch.setenv("LLM_API_KEY", "offline-test-key-not-a-credential")
+    if not os.getenv("LLM_MODEL"):
+        monkeypatch.setenv("LLM_MODEL", "openai/offline-test-model")
     agetenv = monkeypatch.setenv
     agetenv("EVENTS_DB", str(tmp_path / "events.db"))
     agetenv("BLACKBOARD_DB", str(tmp_path / "blackboard.db"))

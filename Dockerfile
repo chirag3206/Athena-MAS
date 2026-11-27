@@ -36,6 +36,8 @@ COPY athena ./athena
 COPY scripts ./scripts
 COPY data/demo ./data/demo
 COPY data/eval ./data/eval
+COPY data/pricing.json /app/pricing.json
+ENV ATHENA_PRICING=/app/pricing.json
 COPY docker/entrypoint.sh /usr/local/bin/entrypoint.sh
 
 # Build identity, reported by /readyz and the startup log line.

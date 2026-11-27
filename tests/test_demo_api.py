@@ -233,9 +233,15 @@ def test_snapshot_404_for_unknown_run(client: TestClient) -> None:
 def test_export_bundle_shape(tmp_path, monkeypatch) -> None:
     from athena.demo import export
 
-    monkeypatch.setenv("EVENTS_DB", str(ROOT / "data" / "events.db"))
-    monkeypatch.setenv("BLACKBOARD_DB", str(ROOT / "data" / "blackboard.db"))
-    bundle = export.build_bundle(replay.load(replay.names()[0])["run_id"])
+    from athena.blackboard import Blackboard, Task
+    from athena.observability.store import SQLiteEventStore
+
+    blackboard = Blackboard.create(Task(question="Offline export test"))
+    SQLiteEventStore().emit(Event(
+        run_id=blackboard.run_id, kind="stage_start", agent="planner",
+        framework="adk",
+    ))
+    bundle = export.build_bundle(blackboard.run_id)
     path = export.write_bundle(bundle, "tmp-check", tmp_path)
 
     assert path.exists()

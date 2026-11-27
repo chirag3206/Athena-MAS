@@ -1,0 +1,75 @@
+{
+  "as_of": "2026-11-28",
+  "currency": "USD",
+  "unit": "usd_per_million_tokens",
+  "source": "https://console.groq.com/docs/models",
+  "sources": [
+    "https://console.groq.com/docs/models",
+    "https://developers.openai.com/api/docs/models/gpt-4o",
+    "https://developers.openai.com/api/docs/models/gpt-4o-mini"
+  ],
+  "note": "Verified standard text token list prices; never guess unknown model rates. Estimates exclude discounts, cached input, and special tiers; they are not bills.",
+  "models": [
+    {
+      "match": "gpt-4o-mini*",
+      "provider": "openai",
+      "input_per_mtok": 0.15,
+      "output_per_mtok": 0.6,
+      "source": "https://developers.openai.com/api/docs/models/gpt-4o-mini"
+    },
+    {
+      "match": "gpt-4o*",
+      "provider": "openai",
+      "input_per_mtok": 2.5,
+      "output_per_mtok": 10,
+      "source": "https://developers.openai.com/api/docs/models/gpt-4o"
+    },
+    {
+      "match": "gpt-oss-120b",
+      "provider": "groq",
+      "input_per_mtok": 0.15,
+      "output_per_mtok": 0.6,
+      "source": "https://console.groq.com/docs/models"
+    },
+    {
+      "match": "gpt-oss-20b",
+      "provider": "groq",
+      "input_per_mtok": 0.075,
+      "output_per_mtok": 0.3,
+      "source": "https://console.groq.com/docs/models"
+    },
+    {
+      "match": "gpt-oss-safeguard-20b",
+      "provider": "groq",
+      "input_per_mtok": 0.075,
+      "output_per_mtok": 0.3,
+      "source": "https://console.groq.com/docs/models"
+    },
+    {
+      "match": "qwen/qwen3.8-27b",
+      "provider": "groq",
+      "input_per_mtok": 0.8,
+      "output_per_mtok": 4,
+      "source": "https://console.groq.com/docs/models"
+    }
+  ],
+  "unlisted": [
+    {
+      "match": "llama-3.3-70b-versatile",
+      "provider": "groq",
+      "why": "Provider lists Contact Sales rather than a public token rate.",
+      "checked_source": "https://console.groq.com/docs/models",
+      "checked_as_of": "2026-11-28",
+      "nearest_listed": "gpt-oss-120b"
+    },
+    {
+      "match": "llama-3.1-8b-instant",
+      "provider": "groq",
+      "why": "Provider lists Contact Sales rather than a public token rate.",
+      "checked_source": "https://console.groq.com/docs/models",
+      "checked_as_of": "2026-11-28",
+      "nearest_listed": "gpt-oss-120b"
+    }
+  ],
+  "unlisted_note": "Reference models do not supply a price for unlisted models."
+}

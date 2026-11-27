@@ -25,7 +25,8 @@ class FakeResponse:
 
 
 @pytest.fixture(autouse=True)
-def reset_search_circuit():
+def reset_search_circuit(monkeypatch):
+    monkeypatch.setenv("SEARCH_PROVIDER", "duckduckgo")
     search.reset_search_health()
     yield
     search.reset_search_health()

@@ -19,6 +19,7 @@ from athena.observability.store import SQLiteEventStore
 class FakeContext:
     """The parts of a2a's RequestContext the executor touches."""
 
+    call_context = SimpleNamespace(state={})
     context_id = "ctx-1"
     task_id = "task-1"
 

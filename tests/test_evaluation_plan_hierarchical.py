@@ -34,6 +34,14 @@ BREADTH = ["gf-02", "te-01", "ne-01", "cm-03", "cv-02", "ms-04",
            "cs-04", "dr-04", "nc-03", "ie-03", "pi-03", "tp-04"]
 
 
+@pytest.fixture(autouse=True)
+def historical_pricing_snapshot(tmp_path, monkeypatch):
+    """Reproduce the benchmark's unpriced state independently of today's rates."""
+    pricing = tmp_path / "pricing.json"
+    pricing.write_text(json.dumps({"models": []}), encoding="utf-8")
+    monkeypatch.setenv("ATHENA_PRICING", str(pricing))
+
+
 @pytest.fixture(scope="module")
 def hier_payload() -> dict:
     return json.loads(HIER_PATH.read_text(encoding="utf-8"))

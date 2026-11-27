@@ -22,6 +22,7 @@ data/*
 !data/demo/**
 !data/eval/**
 !data/presets.json
+!data/pricing.json
 *.db
 *.db-wal
 *.db-shm

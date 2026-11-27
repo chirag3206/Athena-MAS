@@ -103,7 +103,7 @@ jobs:
           assert http["min_machines_running"] == 1, http
           assert http["auto_stop_machines"] is False, http
           assert config["mounts"][0]["destination"] == "/app/data", config["mounts"]
-          assert config["vm"]["memory"] == "2gb", config["vm"]
+          assert config["vm"][0]["memory"] == "2gb", config["vm"]
           assert http["checks"][0]["path"] == "/healthz", http["checks"]
           print("fly.toml ok")
           PY

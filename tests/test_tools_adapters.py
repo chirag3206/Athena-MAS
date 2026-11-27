@@ -377,6 +377,7 @@ def test_provider_status_report_lists_providers_and_never_leaks(monkeypatch) -> 
 
 
 def test_provider_status_reports_the_last_error_class_only(monkeypatch) -> None:
+    monkeypatch.setenv("SEARCH_PROVIDER", "duckduckgo")
     from athena.tools import diagnostics
     from athena.tools.web import search
 

@@ -27,7 +27,7 @@ from athena.observability.events import Event
 from athena.observability.store import SQLiteEventStore
 
 T0 = "2026-01-01T10:00:00+00:00"
-MODEL = "llama-3.3-70b-versatile"
+MODEL = "groq/gpt-oss-120b"
 SOURCE_URL = "https://science.nasa.gov/moon/water-ice/"
 
 
@@ -142,8 +142,8 @@ def test_agents_carry_timing_tokens_cost_and_counts(world) -> None:
     assert planner["limiter_wait_ms"] == 120.0
     assert planner["models"] == [MODEL]
     assert planner["cost_basis"] == "list_price"
-    # 1000 in at 0.59/Mtok + 200 out at 0.79/Mtok
-    assert planner["cost_usd"] == pytest.approx(0.000748, rel=1e-6)
+    # 1000 in at 0.15/Mtok + 200 out at 0.60/Mtok
+    assert planner["cost_usd"] == pytest.approx(0.00027, rel=1e-6)
 
     researcher = rows["web_researcher"]
     assert researcher["tool_calls"] == 2
@@ -167,7 +167,7 @@ def test_agents_carry_timing_tokens_cost_and_counts(world) -> None:
     assert rows["supervisor"]["recoveries"] == 1
     assert payload["totals"]["tool_calls"] == 2
     assert payload["totals"]["a2a_bytes"] == 236
-    assert payload["totals"]["cost_usd"] == pytest.approx(0.000748, rel=1e-6)
+    assert payload["totals"]["cost_usd"] == pytest.approx(0.00027, rel=1e-6)
     assert payload["totals"]["unpriced_calls"] == 0
 
 

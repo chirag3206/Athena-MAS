@@ -32,7 +32,7 @@ def _read(name: str) -> str:
 
 @pytest.mark.skipif(shutil.which("node") is None, reason="node is not installed")
 def test_logic_js_passes_its_node_tests() -> None:
-    result = subprocess.run(["node", str(STATIC / "logic.test.js")],
+    result = subprocess.run(["node", "--test-reporter=tap", str(STATIC / "logic.test.js")],
                             capture_output=True, text=True, timeout=120, check=False)
 
     assert result.returncode == 0, result.stdout + result.stderr
@@ -42,7 +42,7 @@ def test_logic_js_passes_its_node_tests() -> None:
 @pytest.mark.skipif(shutil.which("node") is None, reason="node is not installed")
 def test_composer_harness_passes_its_node_tests() -> None:
     result = subprocess.run(
-        ["node", str(STATIC / "app.composer.test.js")],
+        ["node", "--test-reporter=tap", str(STATIC / "app.composer.test.js")],
         capture_output=True, text=True, timeout=120, check=False,
     )
 

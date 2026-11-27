@@ -231,7 +231,10 @@ to inspect a saved run without a provider key.
 ## Development
 
 - Python tests: `python -m pytest -q`. The default excludes live end-to-end
-  tests that require credentials.
+  tests that require credentials, live services, or the downloaded NASA corpus.
+  The offline suite uses temporary databases and placeholder model credentials.
+  To validate the corpus after installing it, run
+  `python -m pytest -q -m e2e tests/test_evaluation_dataset.py`.
 - Frontend tests: with Node.js, run the `*.test.js` files in
   `athena/api/static/`. The exact CI commands are in the
   [workflow](.github/workflows/ci.yml).

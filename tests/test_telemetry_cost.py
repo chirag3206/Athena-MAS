@@ -20,7 +20,7 @@ def test_bundled_table_is_cited_and_dated() -> None:
     assert DEFAULT_PRICING_PATH.exists(), "data/pricing.json is missing"
     meta = pricing_meta()
 
-    assert meta["entries"] > 20
+    assert meta["entries"] >= 6
     assert meta["as_of"], "the table must state the date it was read"
     assert meta["source"].startswith("http")
     assert meta["currency"] == "USD"
@@ -38,23 +38,23 @@ def test_every_entry_has_rates_and_a_source() -> None:
 
 
 def test_known_model_is_priced_from_list_prices() -> None:
-    estimate = estimate_cost("llama-3.3-70b-versatile", 1_000_000, 0)
+    estimate = estimate_cost("gpt-oss-120b", 1_000_000, 0)
 
-    assert estimate.cost_usd == 0.59
+    assert estimate.cost_usd == 0.15
     assert estimate.cost_basis == LIST_PRICE
-    assert estimate.matched_pattern == "llama-3.3-70b-versatile"
+    assert estimate.matched_pattern == "gpt-oss-120b"
     assert estimate.provider == "groq"
     assert estimate.priced is True
 
-    both = estimate_cost("llama-3.3-70b-versatile", 1_000_000, 1_000_000)
-    assert both.cost_usd == 1.38
+    both = estimate_cost("gpt-oss-120b", 1_000_000, 1_000_000)
+    assert both.cost_usd == 0.75
 
 
 def test_provider_prefixed_and_versioned_ids_match() -> None:
-    assert estimate_cost("groq/llama-3.3-70b-versatile", 1, 1).cost_usd is not None
+    assert estimate_cost("groq/gpt-oss-120b", 1, 1).cost_usd is not None
     assert estimate_cost("openai/gpt-4o-mini-2024-07-18", 1, 1).matched_pattern == "gpt-4o-mini*"
     assert estimate_cost("GPT-4O-MINI", 1, 1).cost_usd is not None
-    assert match_model("deepseek/deepseek-reasoner")["provider"] == "deepseek"
+    assert match_model("groq/gpt-oss-20b")["provider"] == "groq"
 
 
 def test_specific_pattern_wins_over_the_broader_one() -> None:
@@ -84,18 +84,18 @@ def test_missing_model_is_unpriced_with_a_reason() -> None:
 
 
 def test_zero_tokens_cost_zero_when_the_model_is_known() -> None:
-    estimate = estimate_cost("llama-3.1-8b-instant", 0, 0)
+    estimate = estimate_cost("gpt-oss-20b", 0, 0)
     assert estimate.cost_usd == 0.0
     assert estimate.priced is True
 
 
 def test_bad_token_values_do_not_raise() -> None:
-    estimate = estimate_cost("llama-3.1-8b-instant", None, "nonsense")
+    estimate = estimate_cost("gpt-oss-20b", None, "nonsense")
     assert estimate.tokens_in == 0 and estimate.tokens_out == 0
 
 
 def test_missing_table_degrades_to_unpriced(tmp_path) -> None:
-    estimate = estimate_cost("llama-3.3-70b-versatile", 10, 10, path=tmp_path / "nope.json")
+    estimate = estimate_cost("gpt-oss-120b", 10, 10, path=tmp_path / "nope.json")
 
     assert estimate.cost_usd is None
     assert estimate.cost_basis == UNPRICED
@@ -122,9 +122,9 @@ def test_custom_table_is_used_and_cached_by_mtime(tmp_path) -> None:
     assert estimate_cost("house-model", 1_000_000, 0, path=table).cost_usd == 1.0
 
 
-def test_the_live_default_model_stays_unpriced_and_says_why() -> None:
-    """The repo default id is not on any public price page, so it is never guessed."""
-    live = "groq/qwen/qwen3.8-27b"
+def test_enterprise_model_stays_unpriced_and_says_why() -> None:
+    """Enterprise-only prices are not guessed from a different model."""
+    live = "groq/llama-3.3-70b-versatile"
     estimate = estimate_cost(live, 1000, 200)
 
     assert estimate.cost_usd is None
@@ -132,12 +132,12 @@ def test_the_live_default_model_stays_unpriced_and_says_why() -> None:
     assert live.split("/", 1)[-1] in estimate.reason
     assert match_model(live) is None
 
-    # it is documented, not silently missing, and the family member that IS
+    # it is documented, not silently missing, and the reference model that IS
     # citable is listed with its own source
     meta = pricing_meta()
     unlisted = {str(entry.get("match")): entry for entry in meta["unlisted"]}
-    assert "qwen/qwen3.8-27b" in unlisted
-    record = unlisted["qwen/qwen3.8-27b"]
+    assert "llama-3.3-70b-versatile" in unlisted
+    record = unlisted["llama-3.3-70b-versatile"]
     assert record["provider"] == "groq"
     assert record["why"]
     assert str(record["checked_source"]).startswith("http")
@@ -158,15 +158,15 @@ def test_an_unlisted_entry_never_prices_anything() -> None:
 
 
 def test_sum_costs_keeps_unpriced_calls_visible() -> None:
-    priced = estimate_cost("llama-3.3-70b-versatile", 1_000_000, 0)
+    priced = estimate_cost("gpt-oss-120b", 1_000_000, 0)
     unpriced = estimate_cost("mystery-model", 10, 10)
 
     only_priced = sum_costs([priced])
-    assert only_priced["cost_usd"] == 0.59
+    assert only_priced["cost_usd"] == 0.15
     assert only_priced["cost_basis"] == LIST_PRICE
 
     mixed = sum_costs([priced, unpriced])
-    assert mixed["cost_usd"] == 0.59
+    assert mixed["cost_usd"] == 0.15
     assert mixed["cost_basis"] == "partly_unpriced"
     assert mixed["unpriced_models"] == ["mystery-model"]
 

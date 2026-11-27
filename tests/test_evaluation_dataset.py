@@ -104,6 +104,7 @@ def test_evidence_flags_match_requirements(dataset):
         ), item.id
 
 
+@pytest.mark.e2e
 def test_rag_items_point_at_a_document_that_exists(dataset):
     real_docs = {path.name for path in (REPO_ROOT / "data" / "corpus").glob("*")}
     rag_items = [item for item in dataset.items if item.needs_rag]
@@ -312,3 +313,13 @@ def test_plan_entry_must_match_its_pattern_context_sharing():
                 "context_sharing": "blackboard",
             }
         )
+
+
+def test_rag_items_name_safe_pdf_sources(dataset):
+    for item in dataset.items:
+        if item.needs_rag:
+            documents = [value.split(":", 1)[1] for value in item.required_evidence if value.startswith("rag:")]
+            assert documents, item.id
+            for document in documents:
+                assert Path(document).name == document
+                assert document.endswith(".pdf")
