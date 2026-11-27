@@ -1,0 +1,70 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.test-tmp/
+.pytest-tmp/
+pytest-cache-files-*/
+.mypy_cache/
+
+# Virtual environment
+.venv/
+
+# Secrets
+.env
+
+# Local scratch
+.tmp/
+.run/
+.uv-cache/
+.crewai/
+.acl-recovery/
+install.log
+*.log
+
+# Data: the corpus, vector index and model cache stay local.
+# The evaluation CSVs are small and versioned, so they are re-included.
+data/*
+!data/.gitkeep
+!data/eval/
+!data/eval/*.csv
+# Provider presets are small, non-secret, and needed on a fresh clone.
+!data/presets.json
+# Stray zero-byte file the CrewAI package creates in the CWD on some runs.
+/crewai
+# The demo ships its recorded runs and curated questions (public handbook data).
+!data/demo/
+!data/demo/questions.json
+!data/demo/replay/
+!data/demo/replay/*.json
+# Local settings: the vault key and the encrypted secret store are never committed.
+data/settings/master.key
+data/settings/secrets.enc.json
+data/settings/active_profile.json
+data/settings/profiles.json
+data/user_docs/
+data/chroma/
+# Live-run captures pasted into the repo root during experiments.
+/record*.txt
+/run_*.txt
+/report*.txt
+/usage_lines.txt
+
+# Test scratch databases and build caches (never versioned).
+/tmp*/
+/athena-eval-mpl/
+/untitled-project/
+/.commandcode/
+# Additional local environments and editor files
+.env.*
+!.env.example
+venv/
+node_modules/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+/PRESENTATION-NOTES.txt
